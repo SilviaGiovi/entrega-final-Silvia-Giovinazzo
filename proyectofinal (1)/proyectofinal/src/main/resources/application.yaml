@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ecommerce;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create   # Crea automáticamente las tablas según tus entidades
+    show-sql: true
+    defer-datasource-initialization: true  # Espera a que Hibernate cree las tablas antes de ejecutar el SQL
+
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:products.sql  # Ubicación de tu archivo SQL corregido
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+
+
+
+
